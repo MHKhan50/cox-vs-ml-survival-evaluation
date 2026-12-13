@@ -62,7 +62,10 @@ of follow-up must neither be counted as survivors nor dropped, and the evaluatio
 This paper asks a deliberately plain question on several real cohorts at once. Under one protocol with repeated
 splits and tuning for every model, does a machine-learning survival model beat Cox? And which evaluation mistakes
 change the answer? We do not propose a new model. The contribution is a careful comparison and a demonstration of how
-single-split reporting, censoring-blind classifiers and leakage can each produce a misleading conclusion.
+single-split reporting, censoring-blind classifiers and leakage can each produce a misleading conclusion. The NHANES
+cohort is the one used in a companion audit of blood-based biological-age clocks \citep{hussain2026longevity}, and
+reporting calibration next to discrimination over repeated splits follows the author's earlier chest X-ray, ECG and
+fracture studies \citep{hussain2026lung,hussain2026ptbxl,hussain2026fracatlas}.
 
 \section{Data}
 
@@ -172,7 +175,7 @@ NHANES & $+0.001$ [$-0.002$, $+0.003$] & 14 & $-0.000$ [$-0.004$, $+0.004$] & 8 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{fig_differences.pdf}
-\caption{Tuned model minus Cox in Uno's C on each cohort (number of events in brackets); blue: GBM, yellow: random
+\caption{Tuned model minus Cox in Uno's C on each cohort (number of events in brackets); yellow: GBM, green: random
 survival forest, red: DeepSurv. On the small cohorts the
 range over splits is wide enough for either model to ``win'' a single split; on the large cohorts the machine-learning
 models are at best marginally ahead.}
