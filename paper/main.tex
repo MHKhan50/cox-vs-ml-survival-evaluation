@@ -15,6 +15,7 @@
 \hypersetup{pdftitle={Which Model, Which Cohort: Cox Regression against Machine-Learning Survival Models on Five Censored Cohorts},pdfauthor={Muzammal Hussain}}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
+\usepackage[section]{placeins}
 
 \newcommand{\code}[1]{\texttt{#1}}
 \setlength{\emergencystretch}{3em}
@@ -84,7 +85,7 @@ and white cell count.
 
 \section{Methods}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{fig_design.pdf}
 \caption{Participant flow for NHANES and the shared protocol. Each cohort is split 20 times; imputation, scaling and
@@ -168,7 +169,7 @@ NHANES & $+0.001$ [$-0.002$, $+0.003$] & 14 & $-0.000$ [$-0.004$, $+0.004$] & 8 
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{fig_differences.pdf}
 \caption{Tuned model minus Cox in Uno's C on each cohort (number of events in brackets); blue: GBM, yellow: random
@@ -182,13 +183,13 @@ models are at best marginally ahead.}
 
 Tables~\ref{tab:main} and \ref{tab:diff} and Figure~\ref{fig:diff} give the tuned comparison. The random survival forest
 beat Cox on GBSG2 by 0.018 in Uno's C (17 of 20 splits) and improved the IBS in 19 of 20 splits. The boosted model
-edged ahead on flchain in 16 of 20 splits, by 0.002. On WHAS500 the three models were within 0.012. On ACTG 320,
+edged ahead on flchain in 16 of 20 splits, by 0.002. On WHAS500 all three machine-learning models were slightly below Cox, within 0.012. On ACTG 320,
 the cohort with fewest events, Cox had the best Uno's C and the boosted model beat it in only 4 of 20 splits.
 DeepSurv followed the same pattern as the trees, more sharply. It was the best model on flchain (+0.003, 18 of 20
 splits) and NHANES (+0.003, 20 of 20), level with Cox on GBSG2 (10 of 20), and the worst on WHAS500 ($-0.012$, 4 of
 20) and ACTG 320 ($-0.024$, 5 of 20). Tuning mostly chose the narrow network with strong dropout on the small cohorts.
 Figure~\ref{fig:uno} shows all four families side by side.
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.9\linewidth]{fig_uno_by_cohort.pdf}
 \caption{Uno's C of the four tuned model families on each cohort (mean over 20 splits; error bars: 2.5th--97.5th percentiles).}
@@ -208,7 +209,7 @@ On NHANES DeepSurv beat Cox in all 20 splits, the boosted model in 14 and the fo
 0.003, 0.001 and 0.000: well under half a point. All three improved the IBS in 17 to 20 of 20 splits. Defaults and
 tuning gave the same picture. More data made DeepSurv's small advantage reliable; it did not make it large. With age,
 sex and routine blood measures, a linear Cox model captures nearly all the available signal. Figure~\ref{fig:events} relates the gains to cohort size.
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\linewidth]{fig_gain_vs_events.pdf}
 \caption{Mean difference from Cox in Uno's C against the number of events in the cohort. Machine-learning models lose on the smallest cohorts and gain little on the largest.}
@@ -230,9 +231,9 @@ against 0.794 on flchain and 0.847 against 0.847 on NHANES. Its survival estimat
 covariates at all on every cohort: IBS 0.127 against 0.107 for Kaplan--Meier on flchain, 0.245 against 0.173 on GBSG2,
 0.218 against 0.187 on WHAS500, 0.054 against 0.041 on ACTG 320 and 0.077 against 0.070 on NHANES. Discrimination alone
 cannot detect this error. Figure~\ref{fig:ibs} shows the size of the error.
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.75\linewidth]{fig_ibs_vs_km.pdf}
+\includegraphics[width=0.62\linewidth]{fig_ibs_vs_km.pdf}
 \caption{Integrated Brier score relative to Kaplan--Meier without covariates (dashed line). Cox improves on it everywhere; the censoring-blind classifier is worse than having no covariates on every cohort.}
 \label{fig:ibs}
 \end{figure}
