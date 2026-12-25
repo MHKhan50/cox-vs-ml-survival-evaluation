@@ -1,5 +1,7 @@
 # Cox vs Machine-Learning Survival Models on Censored Cohorts
 
+[![tests](https://github.com/MHKhan50/cox-vs-ml-survival-evaluation/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/cox-vs-ml-survival-evaluation/actions/workflows/tests.yml)
+
 **On real cohorts where many people are still alive at the end of follow-up, does a machine-learning survival model
 beat the Cox model? And which evaluation mistakes change the answer?**
 
