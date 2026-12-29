@@ -98,6 +98,14 @@ Output: `results/summary.json`.
 - Kvamme, Borgan and Scheel (2019). Time-to-event prediction with neural networks and Cox regression. JMLR.
 - Pölsterl (2020). scikit-survival: a library for time-to-event analysis built on top of scikit-learn. JMLR.
 
+## Limitations
+
+- Five cohorts and four model families are a small sample of the field; DeepSurv is the only neural model, and newer architectures (discrete-time neural models, transformers) are not included.
+- The hyperparameter grids are small (six to ten settings per model).
+- The discrete-time model reads survival at the start of each interval, which slightly overstates survival.
+- Models are compared within cohorts, not validated across them.
+- NHANES uses a complete-case sample of adults aged 20-79, and its survey design is not used in this comparison.
+
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The cohorts keep their original terms; cite the studies above.
 
